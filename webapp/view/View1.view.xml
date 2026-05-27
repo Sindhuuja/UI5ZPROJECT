@@ -1,0 +1,55 @@
+<mvc:View
+    controllerName="com.zproject.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Products CRUD">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+                <HBox>
+                    <Button
+                        text="Create"
+                        press="onCreatePress"
+                        type="Accept"/>
+                    <Button
+                        text="Update"
+                        press="onUpdatePress"
+                        class="sapUiTinyMarginBegin"/>
+                    <Button
+                        text="Delete"
+                        press="onDeletePress"
+                        type="Reject"
+                        class="sapUiTinyMarginBegin"/>
+                </HBox>
+                <Table
+                    id="idTable"
+                    mode="SingleSelectLeft"
+                    items="{/ProductsSet}">
+                    <columns>
+                        <Column>
+                            <Text text="Product ID"/>
+                        </Column>
+                        <Column>
+                            <Text text="Product Name"/>
+                        </Column>
+                        <Column>
+                            <Text text="Cost"/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{Prodid}"/>
+                                <Text text="{Prodname}"/>
+                                <Text text="{Cost}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
